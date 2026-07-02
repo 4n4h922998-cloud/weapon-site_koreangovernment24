@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>무기 도감</title>
+<style>
+body { font-family: Arial; display: flex; }
+#list { width: 200px; border-right: 1px solid #ccc; padding: 10px; }
+#content { padding: 20px; }
+button { display: block; margin: 5px 0; width: 100%; }
+img { width: 300px; }
+</style>
+</head>
+
+<body>
+
+<div id="list">
+  <button onclick="show('ak')">AK47</button>
+  <button onclick="show('m4')">M4A1</button>
+</div>
+
+<div id="content">
+  <h2>무기를 선택하세요</h2>
+</div>
+
+<script>
+function show(type){
+  let data = {
+    ak: {
+      img: "https://via.placeholder.com/300",
+      name: "AK47",
+      desc: "강력한 데미지의 대표 무기"
+    },
+    m4: {
+      img: "https://via.placeholder.com/300",
+      name: "M4A1",
+      desc: "안정적인 반동의 인기 무기"
+    }
+  };
+
+  document.getElementById("content").innerHTML = `
+    <img src="${data[type].img}">
+    <h2>${data[type].name}</h2>
+    <p>${data[type].desc}</p>
+  `;
+}
+</script>
+
+</body>
+</html>
